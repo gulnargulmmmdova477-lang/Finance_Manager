@@ -1,0 +1,203 @@
+import json
+
+expenses = []
+incomes = []
+
+def save_data():
+    data = {
+        "incomes": incomes,
+        "expenses": expenses
+    }
+    with open("data.json", "w") as file:
+        json.dump(data, file)
+
+def load_data():
+    global incomes, expenses
+    try:
+        with open("data.json", "r") as file:
+            data = json.load(file)
+            incomes = data["incomes"]
+            expenses = data["expenses"]
+    except FileNotFoundError:
+        incomes = []
+        expenses = []
+
+load_data()
+choice = ""
+
+while choice != "0":
+    print("================================================")
+    print("   PERSONAL FINANCE MANAGER   ")
+    print("================================================")
+    print(" 1.Gəlir əlavə et: ")
+    print(" 2.Xərc əlavə et: ")
+    print(" 3.Əməliyyatlara bax: ")
+    print(" 4.Balansı göstər: ")
+    print(" 5.Hesabat: ")
+    print(" 0.Çıxış ")
+
+    choice = input("Seçiminiz: ")
+    if choice == "1":
+        amount = float(input("Gəlir məbləği: "))
+        source = input("Gəlirin mənbəyi: ")
+        incomes.append((amount, source))
+        save_data()
+        print("✅ Gəlir əlavə edildi")
+        print("Məbləğ:", amount, "₼")
+        print("Mənbə:", source)
+    elif choice == "2":
+        expense_amount = float(input("Xərc məbləği: "))
+        category = input("Kateqoriya: ")
+        expenses.append((expense_amount, category))
+        save_data()
+        print("Xərc əlavə edildi ✅")
+    elif choice == "3":
+        print("----Gəlirlər----")
+        for amount, source in incomes:
+            print("Mənbə:", source, "Məbləğ:", amount)
+        print("---Xərclər---")
+        for expense_amount, category in expenses:
+            print("Kateqoriya:", category, "Xərc məbləği:", expense_amount)
+    elif choice == "4":
+        sum1 = sum(amount for amount, source in incomes)
+        sum2 = sum(expense_amount for expense_amount, category in expenses)
+        print("Balansı:", sum1 - sum2)
+    elif choice == "5":
+        sum1 = sum(amount for amount, source in incomes)
+        sum2 = sum(expense_amount for expense_amount, category in expenses)
+        print("---Hesabat bölməsi---")
+        print("Ümumi gəlir: ", sum1)
+        print("Ümumi xərc: ", sum2)
+        print("Balans: ", sum1 - sum2)
+    elif choice == "6":
+        print("---Əməliyyatı sil---")
+        print("1. Gəliri sil ")
+        print("2. Xərci sil ")
+        print("0. Geri qayıt ")
+        delete_choice = input("Seçiminiz: ")
+        if delete_choice == "1":
+            print("---Gəlirlər---")
+            for i, (amount, source) in enumerate(incomes, 1):
+                print(i, ".", source, "-", amount)
+            number = int(input("Silinəcək gəlinin nömrəsi: "))
+            if 1 <= number <= len(incomes):
+                incomes.pop(number - 1)
+                save_data()
+                print("Gəlir silindi✅")
+            else:
+                print("Belə gəlir yoxdu ❌")
+        elif delete_choice == "2":
+            print("---Xərclər---")
+            for i, (amount, category) in enumerate(expenses, 1):
+                print(i, "-", category, ".", amount)
+            number = int(input("Silinəcək xərcin nömrəsi: "))
+            if 1 <= number <= len(expenses):
+                expenses.pop(number - 1)
+                save_data()
+                print("Xərc silindi✅")
+            else:
+                print("Belə xərc yoxdur❌")
+        elif delete_choice == "0":
+            print("Proqramdan çıxılır....")
+import json
+
+expenses = []
+incomes = []
+
+def save_data():
+    data = {
+        "incomes": incomes,
+        "expenses": expenses
+    }
+    with open("data.json", "w") as file:
+        json.dump(data, file)
+
+def load_data():
+    global incomes, expenses
+    try:
+        with open("data.json", "r") as file:
+            data = json.load(file)
+            incomes = data["incomes"]
+            expenses = data["expenses"]
+    except FileNotFoundError:
+        incomes = []
+        expenses = []
+
+load_data()
+choice = ""
+
+while choice != "0":
+    print("================================================")
+    print("   PERSONAL FINANCE MANAGER   ")
+    print("================================================")
+    print(" 1.Gəlir əlavə et: ")
+    print(" 2.Xərc əlavə et: ")
+    print(" 3.Əməliyyatlara bax: ")
+    print(" 4.Balansı göstər: ")
+    print(" 5.Hesabat: ")
+    print(" 0.Çıxış ")
+
+    choice = input("Seçiminiz: ")
+    if choice == "1":
+        amount = float(input("Gəlir məbləği: "))
+        source = input("Gəlirin mənbəyi: ")
+        incomes.append((amount, source))
+        save_data()
+        print("✅ Gəlir əlavə edildi")
+        print("Məbləğ:", amount, "₼")
+        print("Mənbə:", source)
+    elif choice == "2":
+        expense_amount = float(input("Xərc məbləği: "))
+        category = input("Kateqoriya: ")
+        expenses.append((expense_amount, category))
+        save_data()
+        print("Xərc əlavə edildi ✅")
+    elif choice == "3":
+        print("----Gəlirlər----")
+        for amount, source in incomes:
+            print("Mənbə:", source, "Məbləğ:", amount)
+        print("---Xərclər---")
+        for expense_amount, category in expenses:
+            print("Kateqoriya:", category, "Xərc məbləği:", expense_amount)
+    elif choice == "4":
+        sum1 = sum(amount for amount, source in incomes)
+        sum2 = sum(expense_amount for expense_amount, category in expenses)
+        print("Balansı:", sum1 - sum2)
+    elif choice == "5":
+        sum1 = sum(amount for amount, source in incomes)
+        sum2 = sum(expense_amount for expense_amount, category in expenses)
+        print("---Hesabat bölməsi---")
+        print("Ümumi gəlir: ", sum1)
+        print("Ümumi xərc: ", sum2)
+        print("Balans: ", sum1 - sum2)
+    elif choice == "6":
+        print("---Əməliyyatı sil---")
+        print("1. Gəliri sil ")
+        print("2. Xərci sil ")
+        print("0. Geri qayıt ")
+        delete_choice = input("Seçiminiz: ")
+        if delete_choice == "1":
+            print("---Gəlirlər---")
+            for i, (amount, source) in enumerate(incomes, 1):
+                print(i, ".", source, "-", amount)
+            number = int(input("Silinəcək gəlinin nömrəsi: "))
+            if 1 <= number <= len(incomes):
+                incomes.pop(number - 1)
+                save_data()
+                print("Gəlir silindi✅")
+            else:
+                print("Belə gəlir yoxdu ❌")
+        elif delete_choice == "2":
+            print("---Xərclər---")
+            for i, (amount, category) in enumerate(expenses, 1):
+                print(i, "-", category, ".", amount)
+            number = int(input("Silinəcək xərcin nömrəsi: "))
+            if 1 <= number <= len(expenses):
+                expenses.pop(number - 1)
+                save_data()
+                print("Xərc silindi✅")
+            else:
+                print("Belə xərc yoxdur❌")
+        elif delete_choice == "0":
+            print("Proqramdan çıxılır....")
+
